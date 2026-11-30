@@ -6,7 +6,7 @@ A Next.js app for practising Indian road signs and driving rules.
 - 172 reviewed road-rule questions; 269 practice questions in total.
 - Mixed, signs-only, rules-only and retry-mistakes tests (10 / 20 / 40 questions).
 - Untimed tests, keyboard shortcuts, automatic local draft recovery.
-- Server-side grading, answer review, private browser-linked history in the shared Neon database.
+- Server-side grading, answer review, private browser-linked history in the shared Neon database. Access requires the owner's verified Google account (see Owner-only Google login).
 - Responsive dark interface, searchable sign library and expandable rules library.
 
 ## Run
@@ -18,6 +18,19 @@ npm run dev
 ```
 
 Open http://localhost:3100. `npm run build` builds production; `npm start` serves it.
+
+## Owner-only Google login
+
+The page and API routes require a signed-in Google user whose verified email exactly matches `APP_ALLOWED_GOOGLE_EMAIL` (case-insensitive). There is no test bypass. This gate sits on top of the existing browser history behavior: the session cookie, `x-roadwise-session` header, anonymous Neon JWT, Data API and grading code are unchanged. The session token lives only in the host-only, HttpOnly, Secure (production), SameSite=Lax cookie `roadwise-auth`; user attributes are read from Neon Auth on every request. Callback origins are validated against `ROADWISE_AUTH_ORIGINS` (default: `https://roadwise.sv7.online`, `http://localhost:3100`).
+
+| Var | What |
+| --- | --- |
+| `APP_ALLOWED_GOOGLE_EMAIL` | The one owner-verified Gmail (already set in Vercel). |
+| `ROADWISE_AUTH_ORIGINS` | Optional exact comma-separated origins allowed for sign-in/callback. |
+| `NEON_AUTH_BASE_URL` | Shared Neon Auth base URL (already set in Vercel). |
+| `NEON_DATABASE_URL` | Neon database URL used by `@neon/neon-js` (already set in Vercel). |
+
+Register the shared Google Console callback URI: `https://ep-quiet-mud-bivzjvv7.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth/callback/google`. No Google client secret is stored here.
 
 ## Data and storage
 

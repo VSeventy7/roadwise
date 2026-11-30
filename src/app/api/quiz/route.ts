@@ -1,3 +1,4 @@
+import { isOwner } from '@/lib/auth';
 import { bank, attempts, rest, getAttempt } from '@/lib/db';
 import { session, sameOrigin } from '@/lib/session';
 import { publicQuestion, grade } from '@/lib/quiz';
@@ -5,6 +6,7 @@ import type { Attempt, Mode } from '@/lib/types';
 import { randomInt } from 'node:crypto';
 const validId=(id:unknown):id is string=>typeof id==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id);
 export async function POST(request:Request){
+ if(!(await isOwner()))return Response.json({error:'Sign in required'},{status:401});
  if(!sameOrigin(request))return Response.json({error:'Invalid request origin.'},{status:403});
  try{
   const body=await request.json();
@@ -25,6 +27,7 @@ export async function POST(request:Request){
  }catch(e){console.error(e);return Response.json({error:'Could not start your test. Please try again.'},{status:503});}
 }
 export async function PUT(request:Request){
+ if(!(await isOwner()))return Response.json({error:'Sign in required'},{status:401});
  if(!sameOrigin(request))return Response.json({error:'Invalid request origin.'},{status:403});
  try{
   const user=await session();if(!user)return Response.json({error:'Your test session has expired.'},{status:401});
