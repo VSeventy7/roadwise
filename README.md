@@ -6,7 +6,7 @@ A Next.js app for practising Indian road signs and driving rules.
 - 172 reviewed road-rule questions; 269 practice questions in total.
 - Mixed, signs-only, rules-only and retry-mistakes tests (10 / 20 / 40 questions).
 - Untimed tests, keyboard shortcuts, automatic local draft recovery.
-- Server-side grading, answer review, private browser-linked history in Lawn's Supabase database.
+- Server-side grading, answer review, private browser-linked history in the shared Neon database.
 - Responsive dark interface, searchable sign library and expandable rules library.
 
 ## Run
@@ -21,13 +21,13 @@ Open http://localhost:3100. `npm run build` builds production; `npm start` serve
 
 ## Data and storage
 
-Lawn Supabase project: `rqdkxgtoccuvuxqkyxzf`. Existing Lawn tables are untouched.
+Shared Neon project `ancient-sky-64337062`, branch `br-bitter-hill-bivzjvv7`, reached through the Neon Data API. Existing Lawn tables are untouched.
 
 - `roadwise_questions`: the imported question bank, read-only to the application.
 - `roadwise_attempts`: immutable completed test snapshots, scores and elapsed time.
 - Session: random UUID in an HttpOnly, SameSite cookie. Results are linked to this browser, without login. Cookies must be retained to access previous results; this does not sync history across devices.
-- Attempt requests include the browser's session ID in the `x-roadwise-session` header. The application uses `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`; no Lawn write secret is sent.
-- Apply `supabase/migrations/20261026170000_roadwise_session_policy.sql` to existing databases to remove the original Lawn ownership requirement. Row-level security still requires the session header to match the attempt's session ID; a missing or different session cannot access the attempt. Treat session IDs as private bearer credentials.
+- Attempt requests include the browser's session ID in the `x-roadwise-session` header. The application uses `NEON_DATA_API_URL` and sends a short-lived anonymous JWT in `Authorization: Bearer` on every Data API request; there is no `apikey` header and no Lawn write secret.
+- The historical migration `supabase/migrations/20261026170000_roadwise_session_policy.sql` removed the original ownership requirement. Neon row-level security still requires the session header to match the attempt's session ID; a missing or different session cannot access the attempt. Treat session IDs as private bearer credentials.
 - Correct answers and scoring come from the stored bank. Re-submitting a completed attempt returns the original saved result.
 
 The app reads its checked-in snapshot for learning pages and the seeded database for tests. It never scrapes Parivahan or transport websites at runtime. Sign images are served locally.
@@ -55,4 +55,4 @@ npm run build
 node scripts/verify-api.mjs
 ```
 
-API checks cover trusted grading, invalid choices, replay protection, skipped answers, mistakes mode, history, cross-session access and anonymous direct database access. Test session IDs are printed so their generated rows can be removed.
+API checks cover trusted grading, invalid choices, replay protection, skipped answers, mistakes mode, history, cross-session access and anonymous direct REST access using the Neon anonymous JWT. Test session IDs are printed so their generated rows can be removed.
