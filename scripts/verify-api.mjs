@@ -19,6 +19,10 @@ const repeated=await call('PUT','/api/quiz',{id:draft.attempt.id,choices:Array(1
 const history=await call('GET','/api/history');assert.equal((await history.json()).length,1);
 const otherHistory=await call('GET','/api/history',undefined,sessions[1]);assert.deepEqual(await otherHistory.json(),[]);
 const mistakes=await call('POST','/api/quiz',{mode:'mistakes',count:10});const retry=await mistakes.json();assert.equal(retry.questions.length,2);
-const direct=await fetch(process.env.SUPABASE_URL+'/rest/v1/roadwise_attempts?select=id',{headers:{apikey:process.env.SUPABASE_PUBLISHABLE_KEY}});assert.deepEqual(await direct.json(),[]);
-console.log('PASS: start, grading, skipped answers, idempotence, history, retry mistakes, cross-session isolation and direct REST RLS.');
+const dataUrl=new URL(process.env.NEON_DATA_API_URL);
+const authBase=`${dataUrl.protocol}//${dataUrl.hostname.replace('.apirest.','.neonauth.')}${dataUrl.pathname.replace(/\/rest\/v1\/?$/,'')}/auth`;
+const anonymous=await (await fetch(`${authBase}/token/anonymous`)).json();
+const direct=await fetch(process.env.NEON_DATA_API_URL+'/roadwise_attempts?select=id',{headers:{Authorization:`Bearer ${anonymous.token}`}});
+assert.deepEqual(await direct.json(),[]);
+console.log('PASS: start, grading, skipped answers, idempotence, history, retry mistakes, cross-session isolation and anonymous direct REST RLS.');
 console.log('TEST_SESSION_IDS='+sessions.join(','));
