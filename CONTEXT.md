@@ -11,7 +11,7 @@ Private repository: https://github.com/suhaasv7/roadwise, branch `main`.
 - Reuse Lawn's database for the bank and test results.
 - **Deployment deferred explicitly.** Build and push only for now.
 - On any later browser/deployment work, use the user's **personal Chrome profile, not the work profile**. Verify the selected profile before accessing accounts. The earlier browser selection was not confirmed to be the personal profile.
-- Candidate domain `roadwise.sv7.space` was unused in Cloudflare when checked. No DNS records were added and no Vercel project or deployment was created.
+- Candidate domain `roadwise.sv7.online` was unused in Cloudflare when checked. No DNS records were added and no Vercel project or deployment was created.
 
 ## Implementation
 
