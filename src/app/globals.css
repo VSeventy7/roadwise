@@ -7,3 +7,51 @@
 @media(max-width:600px){.sidebar{inset:0 0 auto;width:100%;height:65px;padding:0 17px;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--border);justify-content:space-between}.brand{font-size:21px;letter-spacing:-1.4px}.brand-mark{width:21px;transform:scale(.75) skew(-13deg);margin-right:5px}.sidebar nav{margin:0;flex-direction:row;gap:3px}.nav-item{padding:10px;border-radius:5px}.nav-item svg{width:18px;height:18px}.main-shell{margin:65px 0 0;width:100%}.topbar{height:48px;padding:0 20px;font-size:9px}.version{font-size:7px;letter-spacing:1px}.breadcrumb{gap:10px}main{padding:28px 20px 0}.page-heading h1{font-size:34px;letter-spacing:-1.6px;margin:13px 0}.page-heading p{font-size:11px}.eyebrow{font-size:7px;letter-spacing:1.5px}.hero-card{min-height:285px}.hero-art{min-width:0;position:absolute;right:0;top:0;bottom:0;width:42%;border:0;opacity:.7}.hero-copy{padding:23px;max-width:85%}.hero-copy h2{font-size:29px;max-width:230px}.hero-copy p{max-width:210px;font-size:10px}.hero-copy .tag{font-size:6px;letter-spacing:1px}.hero-copy .button{margin-top:18px}.hero-caption{font-size:7px;max-width:220px}.floating-sign{width:60px;height:60px;border-radius:6px}.stop-sign{top:65px;left:30%}.turn-sign{bottom:47px;right:5%}.art-coordinate,.art-note{display:none}.stats-grid{gap:7px;margin:12px 0 31px}.stat{flex-direction:column;align-items:flex-start;padding:13px 10px;gap:7px}.stat-icon{height:27px;width:27px}.stat-line{gap:5px}.stat-line strong{font-size:24px}.stat-line span{font-size:8px;line-height:1.4}.section-heading h2{font-size:19px}.mode-grid{gap:9px}.mode-card{padding:16px 13px;min-height:142px}.mode-card strong{font-size:11px}.mode-card>span:last-of-type{font-size:9px}.test-config{align-items:stretch;flex-direction:column;gap:17px}.question-count{justify-content:space-between}.start-group .button{width:100%;justify-content:space-between}.start-group{width:100%}.bottom-grid{margin-top:26px}.recent-card,.tip-card{padding:20px}.section-heading{gap:10px}.text-button{font-size:9px}.tip-card{padding-right:85px}.compact h1{font-size:29px}.sign-grid{grid-template-columns:repeat(2,1fr);gap:10px}.sign-card{padding:12px}.sign-image{height:110px;padding:12px}.sign-card h3{font-size:11px}.search-box{min-width:0;width:100%}.filter-buttons{gap:3px}.filter-buttons button{font-size:9px;padding:9px 11px}.rules-list summary{padding:17px 13px;gap:13px;font-size:12px}.rule-answer{padding:0 17px 20px 40px}.rule-answer strong{font-size:12px}.rule-answer p{font-size:10px}.history-panel{padding:18px 14px}.attempt-row{gap:10px}.attempt-name strong{font-size:11px}.attempt-name small{font-size:8px}.attempt-icon{width:31px;height:31px}.attempt-score{font-size:15px}.score-badge{font-size:8px;padding:4px 6px}.attempt-row>svg{display:none}.test-heading{gap:12px;align-items:flex-end}.test-heading h1{font-size:24px;letter-spacing:-1px}.test-timer{font-size:14px;gap:6px}.test-timer svg{width:16px}.test-sidebar{padding:15px}.question-map{gap:6px}.question-map button{height:26px;font-size:9px}.test-layout{gap:16px}.question-panel{padding:20px 16px}.question-panel h2{font-size:19px}.question-meta{font-size:8px;gap:8px}.question-meta .tag{font-size:7px}.answer{padding:13px 10px;font-size:11px;gap:9px}.answer-letter{width:23px;height:23px}.question-footer .button{font-size:10px;padding:10px 12px;gap:9px}.result-hero{padding:24px 20px;flex-direction:column-reverse;align-items:flex-start}.score-ring{width:110px;height:110px;align-self:center}.result-hero h1{font-size:27px}.result-hero p{font-size:11px}.result-details{font-size:9px;gap:13px}.review-heading{align-items:flex-start;flex-direction:column;gap:15px}.review-card{padding:18px 15px}.review-content{gap:14px;flex-direction:column}.review-content h3{font-size:13px}.review-content .explanation{font-size:10px}.review-sign{width:85px;height:80px}.confirm-modal{padding:25px}.confirm-modal>div:last-child{gap:8px}.confirm-modal .button{font-size:10px;padding:11px 12px}footer{font-size:7px}.notice{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 .discard-button{color:var(--faint);font-size:8px!important}
+
+/* Shadcn-style UI primitives (login page only). Variables are scoped so the rest of the app is untouched. */
+.ui-login-page {
+  --background: #121513;
+  --foreground: #e9ede7;
+  --card: #1a1e1b;
+  --card-foreground: #e9ede7;
+  --primary: #d9edb1;
+  --primary-foreground: #121513;
+  --muted-foreground: #909a92;
+  --border: #303731;
+  --input: #303731;
+  --ring: #d9edb1;
+  --radius: 12px;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--background);
+  color: var(--foreground);
+}
+.ui-card { width: 100%; max-width: 380px; background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 10px 40px #00000030; }
+.ui-card__header { display: flex; flex-direction: column; gap: 8px; padding: 28px 24px 0; text-align: center; }
+.ui-card__title { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; color: var(--card-foreground); }
+.ui-card__description { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+.ui-card__content { padding: 24px; }
+.ui-card__footer { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 24px 24px; }
+.ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 1px solid transparent; border-radius: calc(var(--radius) - 4px); font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; transition: background-color .16s, color .16s, border-color .16s, opacity .16s; }
+.ui-button:disabled { opacity: .5; cursor: not-allowed; }
+.ui-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ui-button--size-default { height: 40px; padding: 0 16px; }
+.ui-button--size-sm { height: 36px; padding: 0 12px; font-size: 13px; }
+.ui-button--size-lg { height: 44px; padding: 0 20px; }
+.ui-button--icon { height: 40px; width: 40px; padding: 0; }
+.ui-button--full { width: 100%; }
+.ui-button--default { background: var(--primary); color: var(--primary-foreground); }
+.ui-button--default:hover:not(:disabled) { opacity: .9; }
+.ui-button--outline { background: transparent; color: var(--foreground); border-color: var(--border); }
+.ui-button--outline:hover:not(:disabled) { background: #ffffff0d; }
+.ui-button--secondary { background: #ffffff14; color: var(--foreground); }
+.ui-button--ghost { background: transparent; color: var(--foreground); }
+.ui-button--ghost:hover:not(:disabled) { background: #ffffff0d; }
+.ui-button--destructive { background: #b23b3b; color: #ffffff; }
+.ui-button--link { background: transparent; color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+.ui-google-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.ui-login-brand { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--muted-foreground); }
+.ui-login-status { margin: 16px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted-foreground); }
